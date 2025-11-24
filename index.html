@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MG - Tableau de bord stock (statique)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+      <header class="topbar">
+        <div class="inner">
+          <a href="index.html"><img class="logo" src="assets/logo.jpeg" alt="MG"></a>
+          <nav>
+            <ul>
+              <li><a href="acceuil.html" data-page="acceuil">Accueil</a></li>
+              <li><a href="produits.html"data-page="produits">Nos produits</a></li>
+              <li><a href="index.html"   data-page="index">Stock</a></li>
+              <li><a href="contact.html" data-page="contact">Contact</a></li>
+              
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+  <main class="container">
+     <h1>MG — Surveillance des stocks</h1>
+    <section class="controls">
+      <label>Stock initial:
+        <input id="initialStock" type="number" value="200" min="0">
+      </label>
+      <label>Seuil d'alerte:
+        <input id="reorderThreshold" type="number" value="30" min="0">
+      </label>
+      <button id="applyBtn">Appliquer</button>
+    </section>
+
+    <section class="dashboard">
+      <div class="card">
+        <h2>Évolution du stock (hebdomadaire)</h2>
+        <canvas id="stockChart" height="140"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Détails hebdomadaires</h2>
+        <table id="weeksTable">
+          <thead>
+            <tr><th>Semaine</th><th>Entrées</th><th>Sorties</th><th>Variation</th><th>Stock après</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card alerts">
+        <h2>Alertes</h2>
+        <ul id="alertsList">
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Prototype statique — données simulées. Conçu pour présenter entrées/sorties hebdomadaires.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
